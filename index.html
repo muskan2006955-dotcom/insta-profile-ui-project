@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Profile UI Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Core Styling & Resets */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #fafafa;
+    color: #262626;
+    padding: 30px;
+}
+
+.main-title {
+    text-align: center;
+    margin-bottom: 40px;
+    color: #444;
+    font-size: 26px;
+}
+
+/* Flexbox Layout container for 3 mobile screens */
+.screens-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+/* Individual Smartphone Screen Container */
+.phone-screen {
+    width: 360px;
+    height: 680px;
+    background: #fff;
+    border: 10px solid #222;
+    border-radius: 36px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    overflow-y: auto;
+    position: relative;
+}
+
+/* Hide scrollbar for clean app design */
+.phone-screen::-webkit-scrollbar {
+    width: 0px;
+}
+
+/* Phone Header - Flexbox */
+.phone-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid #dbdbdb;
+    position: sticky;
+    top: 0;
+    background: #fff;
+    z-index: 10;
+}
+
+.username {
+    font-weight: bold;
+    font-size: 16px;
+}
+
+/* Profile Section Flexbox rules */
+.profile-top {
+    display: flex;
+    align-items: center;
+    padding: 20px 20px 10px 20px;
+    gap: 25px;
+}
+
+.profile-avatar img {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #dbdbdb;
+}
+
+.profile-stats {
+    display: flex;
+    flex: 1;
+    justify-content: space-around;
+    text-align: center;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    font-size: 13px;
+    color: #8e8e8e;
+}
+
+.stat-item strong {
+    color: #262626;
+    font-size: 16px;
+}
+
+/* Bio Text */
+.profile-bio {
+    padding: 0 20px 15px 20px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.full-name {
+    font-weight: bold;
+}
+
+.category {
+    color: #8e8e8e;
+}
+
+.bio-link {
+    color: #00376b;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* Actions Area - Flexbox split */
+.profile-actions {
+    display: flex;
+    padding: 0 20px 15px 20px;
+    gap: 8px;
+}
+
+.btn {
+    flex: 1;
+    border: none;
+    padding: 8px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background-color: #0095f6;
+    color: white;
+}
+
+.btn-secondary {
+    background-color: #efefef;
+    color: black;
+}
+
+/* Navigation Menu Tabs - Flexbox distribution */
+.profile-tabs {
+    display: flex;
+    border-top: 1px solid #dbdbdb;
+    border-bottom: 1px solid #dbdbdb;
+}
+
+.tab {
+    flex: 1;
+    text-align: center;
+    padding: 12px 0;
+    font-size: 12px;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: #8e8e8e;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+.tab.active {
+    color: #262626;
+    border-bottom: 2px solid #262626;
+}
+
+/* --- CSS GRID SECTION FOR CONTENT OVERVIEWS --- */
+
+/* 3x3 Classic Feed Grid Layout */
+.posts-grid, .posts-grid-full {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+    padding: 3px 0;
+}
+
+.grid-item {
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background-color: #eee;
+}
+
+.grid-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Vertical Reels Grid Layout using CSS Grid */
+.reels-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    padding: 4px;
+}
+
+.reel-item {
+    position: relative;
+    aspect-ratio: 2 / 3; /* Taller look */
+    overflow: hidden;
+    border-radius: 4px;
+}
+
+.reel-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.views-count {
+    position: absolute;
+    bottom: 6px;
+    left: 6px;
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+}
+    </style>
+</head>
+<body>
+
+    <h1 class="main-title">Instagram UI Clone (3 Screens Layout)</h1>
+
+    <div class="screens-container">
+
+        <!-- SCREEN 1: MAIN PROFILE VIEW -->
+        <div class="phone-screen">
+            <header class="phone-header">
+                <span class="back-icon">←</span>
+                <span class="username">muskan_dev</span>
+                <span class="menu-dots">•••</span>
+            </header>
+            
+            <div class="profile-top">
+                <div class="profile-avatar">
+                    <img src="https://picsum.photos/id/1025/150/150" alt="Avatar">
+                </div>
+                <div class="profile-stats">
+                    <div class="stat-item"><strong>18</strong><span>Posts</span></div>
+                    <div class="stat-item"><strong>1.2k</strong><span>Followers</span></div>
+                    <div class="stat-item"><strong>350</strong><span>Following</span></div>
+                </div>
+            </div>
+
+            <div class="profile-bio">
+                <p class="full-name">Muskan Mushtaq</p>
+                <p class="category">Personal Blog / Developer 💻</p>
+                <p class="bio-text">Building beautiful UI/UX layouts and full-stack web apps. ⚡ ✨</p>
+                <a href="#" class="bio-link">github.com/muskan2006955-dotcom</a>
+            </div>
+
+            <div class="profile-actions">
+                <button class="btn btn-primary">Follow</button>
+                <button class="btn btn-secondary">Message</button>
+            </div>
+
+            <!-- Tabs Navigation -->
+            <div class="profile-tabs">
+                <div class="tab active"> posts</div>
+                <div class="tab"> reels</div>
+                <div class="tab"> tagged</div>
+            </div>
+
+            <!-- Screen 1 Post View -->
+            <div class="posts-grid">
+                <div class="grid-item"><img src="https://picsum.photos/id/10/300/300"></div>
+                <div class="grid-item"><img src="https://picsum.photos/id/20/300/300"></div>
+                <div class="grid-item"><img src="https://picsum.photos/id/30/300/300"></div>
+            </div>
+        </div>
+
+
+        <!-- SCREEN 2: MAIN GRID / FEED GALLERY VIEW -->
+        <div class="phone-screen">
+            <header class="phone-header">
+                <span class="back-icon">←</span>
+                <span class="username">muskan_dev • Posts</span>
+                <span></span>
+            </header>
+
+            <div class="posts-grid-full">
+                <div class="grid-item"><img src="https://picsum.photos/id/40/300/300"></div>
+                <div class="grid-item"><img src="https://picsum.photos/id/50/300/300"></div>
+                <div class="grid-item"><img src="https://picsum.photos/id/60/300/300"></div>
+                <div class="grid-item"><img src="https://picsum.photos/id/70/300/300"></div>
+                <div class="grid-item"><img src="https://picsum.photos/id/80/300/300"></div>
+                <div class="grid-item"><img src="https://picsum.photos/id/90/300/300"></div>
+                <div class="grid-item"><img src="https://picsum.photos/id/100/300/300"></div>
+                <div class="grid-item"><img src="https://picsum.photos/id/110/300/300"></div>
+                <div class="grid-item"><img src="https://picsum.photos/id/120/300/300"></div>
+            </div>
+        </div>
+
+
+        <!-- SCREEN 3: REELS / VIDEOS ALTERNATIVE VIEW -->
+        <div class="phone-screen">
+            <header class="phone-header">
+                <span class="back-icon">←</span>
+                <span class="username">muskan_dev • Reels</span>
+                <span class="menu-dots">⚙️</span>
+            </header>
+
+            <div class="profile-tabs">
+                <div class="tab"> posts</div>
+                <div class="tab active"> reels</div>
+                <div class="tab"> tagged</div>
+            </div>
+
+            <!-- Reels Tab Grid (Taller vertical format aspect-ratio) -->
+            <div class="reels-grid">
+                <div class="reel-item">
+                    <img src="https://picsum.photos/id/130/300/450">
+                    <span class="views-count">▶ 12k</span>
+                </div>
+                <div class="reel-item">
+                    <img src="https://picsum.photos/id/140/300/450">
+                    <span class="views-count">▶ 8.5k</span>
+                </div>
+                <div class="reel-item">
+                    <img src="https://picsum.photos/id/150/300/450">
+                    <span class="views-count">▶ 25k</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
